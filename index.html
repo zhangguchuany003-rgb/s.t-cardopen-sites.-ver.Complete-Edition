@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Sモンカード開封</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+  <!-- 左上に Admin ボタン -->
+  <button id="admin-open-btn" class="admin-open-btn">⚙ Admin</button>
+
+  <!-- 右上に固定の残高表示 -->
+  <div class="balance-hud">
+    現在の残高：<span id="point-value">0</span> pt
+  </div>
+
+  <h1>Sモンカード 開封サイト</h1>
+  <p class="sub">プリカ番号を入力してチャージし、パックを右にスワイプして切ろう！</p>
+
+  <!-- Admin 専用パネル（認証後に表示） -->
+  <div id="admin-panel" class="admin-panel hidden">
+    <span class="admin-badge">ADMIN 認証済み</span>
+    <button id="get-strongest-btn" class="strongest-btn">
+      ⚡ 最強カードを入手 (SEC)
+    </button>
+  </div>
+
+  <!-- プリカ入力欄 -->
+  <div class="point-box">
+    <div class="charge-row">
+      <input
+        id="card-code-input"
+        type="text"
+        placeholder="プリカ番号を入力"
+        autocomplete="off"
+      />
+      <button id="charge-btn" class="charge-btn">チャージ</button>
+    </div>
+    <div id="charge-msg" class="charge-msg"></div>
+  </div>
+
+  <!-- パック選択ボタン -->
+  <div class="pack-selector">
+    <button class="pack-btn active" data-pack="start">🌱 STARTパック</button>
+    <button class="pack-btn" data-pack="messatsu">🔥 滅殺パック (10連限定)</button>
+  </div>
+
+  <!-- 1連 / 10連 切り替え -->
+  <div class="count-selector">
+    <button id="btn-1" class="count-btn active" data-count="1">1連 (100pt)</button>
+    <button id="btn-10" class="count-btn" data-count="10">✨ 10連 (1000pt)</button>
+  </div>
+
+  <div class="pack-area">
+    <div id="pack" class="pack pack-start">
+      <div class="pack-top">
+        <div class="pack-crimp-top"></div>
+        <div class="tear-line">✂ ここを右にスワイプ ➔</div>
+      </div>
+
+      <div id="swipe-zone" class="swipe-zone">
+        <div id="cut-progress" class="cut-progress"></div>
+        <div id="swipe-handle" class="swipe-handle">✂</div>
+      </div>
+
+      <div class="cut-flash"></div>
+
+      <div class="pack-body">
+        <div class="pack-shine"></div>
+        <div class="pack-label">
+          <span id="pack-title" class="pack-title">START<br>PACK</span>
+          <span id="pack-sub" class="pack-sub">1枚入り / 100pt</span>
+        </div>
+        <div class="pack-crimp-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <p id="swipe-hint" class="swipe-hint">✂ ハサミを右端までスライドさせてね！</p>
+
+  <!-- 開封結果エリア -->
+  <div id="result-area" class="result-area hidden">
+    <div id="result-grid" class="result-grid"></div>
+    <button id="next-btn" class="btn">もう1回開ける</button>
+  </div>
+
+  <div class="stats">
+    開封数: <span id="open-count">0</span> 枚 ／ コンプ: <span id="comp-count">0</span> / <span id="total-count">12</span> 種
+  </div>
+
+  <div class="collection">
+    <h2>コレクション図鑑</h2>
+    <div id="collection-grid" class="collection-grid"></div>
+  </div>
+</div>
+
+<!-- Admin パスワード入力モーダル -->
+<div id="admin-modal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Admin 認証</h2>
+    <input
+      id="admin-pass-input"
+      type="password"
+      placeholder="パスワードを入力"
+      autocomplete="off"
+    />
+    <div class="modal-actions">
+      <button id="admin-login-btn" class="charge-btn">ログイン</button>
+      <button id="admin-close-btn" class="close-btn">閉じる</button>
+    </div>
+    <div id="admin-msg" class="charge-msg"></div>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
